@@ -3,6 +3,8 @@ import '../styles/global.css';
 import Image from 'astro/components/Image.astro';
 import ImgButton from '../components/img-button.astro';
 import Button from '../components/button.astro';
+
+const button = "block w-full text-lg rounded-2xl px-6 py-3 shadow-lg transition-colors duration-300 ease-in-out"
 ---
 
 <html lang="en">
@@ -22,7 +24,7 @@ import Button from '../components/button.astro';
 
 	</head>
 	<body>
-		<div class="w-full min-h-screen h-full size-24 bg-linear-to-b to-blue-800 from-violet-800 py-16">
+		<div class="w-full min-h-screen h-full size-24 bg-linear-to-b to-violet-900 from-violet-700 py-16">
 			<section class="grid gap-4 text-white text-center justify-center">
 				<Image src="/outside-pfp.jpg" alt="Lex Wu sits outside, looking to the top left" width="128" height="128" loading="eager" class="rounded-3xl shadow-lg mx-auto loading-eager"/>
 				<h1 class="font-medium font-display text-3xl">Lex Wu</h1>
@@ -56,11 +58,41 @@ import Button from '../components/button.astro';
 
 		
 			<section class="mx-auto max-w-2xl grid gap-4 pt-8 text-slate-800 px-4">
-				<Button title="Looking for starryquay?" description="New music, more storytelling, all that." href="https://starryquay.com" bg="sky" />
-				<ImgButton title="The Pirate and the Fiddle, out now" description="A song about the divide between my day life and my night life. 🎻" href="https://push.fm/fl/fo9hmvne" bg="amber" img="/albums/pirate&fiddle.jpg" imgalt="Cover art"/>
-				<ImgButton title="Time, also out now" description="A song about giving up on your dreams. 🕔" href="https://push.fm/fl/iugfkg9t" bg="violet" img="/albums/time.png" imgalt="Cover art"/>
-				<Button title="Visit my website" description="Learn more about what makes me tick." href="https://lwumusic.com/" bg="violet" />
-				<Button title="Other projects by me" description="I'm also a journalist, photographer, and... well, plenty else." href="https://lexwu.com/" bg="emerald" />
+
+				<a href="https://starryquay.com" class={`${button} bg-sky-100 hover:bg-sky-300`}>
+					<div class="flex-1">
+						<p class="font-display font-medium text-2xl">Looking for starryquay?</p>
+						<p class="font-sans font-light text-sm">New music, more storytelling, all that.</p>
+					</div>
+				</a>
+
+				<a href="https://push.fm/fl/fo9hmvne" class={`${button} bg-violet-100 hover:bg-violet-300`}>
+					<div class="flex-1">
+						<p class="font-display font-medium text-2xl">The Pirate and the Fiddle, out now 🎻</p>
+						<p class="font-sans font-light text-sm">A song about the divide between my day life and my night life. </p>
+					</div>
+				</a>
+
+				<a href="https://lwumusic.com" class={`${button} bg-violet-100 hover:bg-violet-300`}>
+					<div class="flex-1">
+						<p class="font-display font-medium text-2xl">Visit my website</p>
+						<p class="font-sans font-light text-sm">Learn more about what makes a musician tick.</p>
+					</div>
+				</a>
+
+				<a href="https://lwu877.gumroad.com" class={`${button} bg-violet-100 hover:bg-violet-300`}>
+					<div class="flex-1">
+						<p class="font-display font-medium text-2xl">Sheet Music</p>
+						<p class="font-sans font-light text-sm">I really don't have a catchy line for this... it's sheet music</p>
+					</div>
+				</a>
+
+				<a href="https://lexwu.com" class={`${button} bg-emerald-100 hover:bg-emerald-300`}>
+					<div class="flex-1">
+						<p class="font-display font-medium text-2xl">Other projects by me</p>
+						<p class="font-sans font-light text-sm">I'm also a journalist, photographer, and... well, plenty else.</p>
+					</div>
+				</a>
 			</section>
 
 			<p class="text-center text-white">- - - - - - - - - - - - -</p>
@@ -68,8 +100,19 @@ import Button from '../components/button.astro';
 			<h2 class="text-2xl text-center text-white pb-4 font-display">Connect with me:</h2>
 
 			<section class="mx-auto max-w-2xl grid gap-4 text-slate-800 px-4">
-				<Button title="In Progress" description="Life updates, thoughts, and more" href="https://inprogress.lexwu.com" bg="amber" />
-				<Button title="Contact me" description="Booking? Collaborations? Just want to say hi?" href="https://lwumusic.com/contact" bg="violet" />
+				<a href="https://inprogress.lexwu.com" class={`${button} bg-amber-100 hover:bg-amber-300`}>
+					<div class="flex-1">
+						<p class="font-display font-medium text-2xl">In Progress</p>
+						<p class="font-sans font-light text-sm">Life updates, thoughts, and more... a miniblog, you could say</p>
+					</div>
+				</a>
+
+				<a href="https://lwumusic.com/contact" class={`${button} bg-violet-100 hover:bg-violet-300`}>
+					<div class="flex-1">
+						<p class="font-display font-medium text-2xl">Contact me</p>
+						<p class="font-sans font-light text-sm">Want me to help with your project? Just saying hi?</p>
+					</div>
+				</a>
 			</section>	
 
 			<p class="text-center text-white">- - - - - - - - - - - - -</p>
@@ -77,78 +120,62 @@ import Button from '../components/button.astro';
 			<h2 class="text-2xl text-center text-white pb-4 font-display">Find me on:</h2>
 
 			<section class="mx-auto max-w-2xl grid sm:grid-cols-2 gap-4 text-slate-800 px-4 text-xl font-medium font-display">
-				<div class="w-full bg-green-50 text-lg rounded-2xl px-6 py-3 shadow-lg hover:bg-linear-to-l hover:to-[#1BD760] hover:from-green-100 transition border-2">
-					<a
-						href="https://open.spotify.com/artist/6h2oR4XbwGdfhevDSo1o5w?si=iXs9G6AvQb2814YlJyGEMg"
-						class="flex gap-8">
-						<p>Spotify</p>	
-					</a>
-				</div>
+				<a
+					href="https://open.spotify.com/artist/6h2oR4XbwGdfhevDSo1o5w?si=iXs9G6AvQb2814YlJyGEMg"
+					class={`${button} bg-violet-100 hover:bg-violet-300`}>
+					<p>Spotify</p>
+				</a>
 
-				<div class="w-full bg-red-50 text-lg rounded-2xl px-6 py-3 shadow-lg hover:bg-linear-to-l hover:to-red-200 hover:from-pink-100 transition border-2">
-					<a
-						href="https://music.apple.com/us/artist/lex-wu/1667329077"
-						class="flex gap-8">
-						<p>Apple Music</p>	
-					</a>
-				</div>
+				<a
+					href="https://music.apple.com/us/artist/lex-wu/1667329077"
+					class={`${button} bg-violet-100 hover:bg-violet-300`}>
+					<p>Apple Music</p>
+				</a>
 
-				<div class="w-full bg-red-50 text-lg rounded-2xl px-6 py-3 shadow-lg hover:bg-linear-to-l hover:to-red-200 hover:from-pink-100 transition border-2">
-					<a
-						href="https://youtube.com/@lwu877"
-						class="flex gap-8">
-						<p>YouTube Music</p>	
-					</a>
-				</div>
-				<div class="w-full bg-blue-50 text-lg rounded-2xl px-6 py-3 shadow-lg hover:bg-linear-to-l hover:to-blue-200 hover:from-indigo-100 transition border-2">
-					<a
-						href="/about"
-						class="flex gap-8">
-						<p>Amazon Music</p>	
-					</a>
-				</div>
+				<a
+					href="https://youtube.com/@lwu877"
+					class={`${button} bg-violet-100 hover:bg-violet-300`}>
+					<p>YouTube Music</p>
+				</a>
 
-				<div class="w-full bg-slate-900 text-lg rounded-2xl px-6 py-3 shadow-lg hover:bg-linear-to-r hover:to-slate-700 hover:from-slate-800 transition border-2 border-white">
-					<a
-						href="https://tidal.com/artist/36835587"
-						class="flex gap-8 text-slate-50">
-						<p>Tidal</p>	
-					</a>
-				</div>
+				<a
+					href="https://music.amazon.com/artists/B09CL7LJXF"
+					class={`${button} bg-violet-100 hover:bg-violet-300`}>
+					<p>Amazon Music</p>
+				</a>
 
-				<div class="w-full bg-sky-100 text-lg rounded-2xl px-6 py-3 shadow-lg hover:bg-linear-to-r hover:to-sky-50 hover:from-sky-200 transition border-2">
-					<a
-						href="https://tidal.com/artist/36835587"
-						class="flex gap-8">
-						<p>Bandcamp</p>	
-					</a>
-				</div>
+				<a
+					href="https://tidal.com/artist/36835587"
+					class={`${button} bg-violet-100 hover:bg-violet-300`}>
+					<p>Tidal</p>
+				</a>
 
-				<div class="w-full bg-purple-100 text-lg rounded-2xl px-6 py-3 shadow-lg hover:bg-linear-to-r hover:to-purple-50 hover:from-purple-200 transition border-2">
-					<a
-						href="https://www.deezer.com/en/artist/197756257"
-						class="flex gap-8">
-						<p>Deezer</p>	
-					</a>
-				</div>
+				<a
+					href="https://lwu877.bandcamp.com"
+					class={`${button} bg-violet-100 hover:bg-violet-300`}>
+					<p>Bandcamp</p>
+				</a>
 
-				<div class="w-full bg-orange-100 text-lg rounded-2xl px-6 py-3 shadow-lg hover:bg-linear-to-r hover:to-orange-50 hover:from-orange-200 transition border-2">
-					<a
-						href="https://lwu877.newgrounds.com"
-						class="gap-4">
-						<p>Newgrounds</p>	
-						<p class="font-light text-sm">(older work)</p>
-					</a>
-				</div>
+				<a
+					href="https://www.deezer.com/en/artist/197756257"
+					class={`${button} bg-violet-100 hover:bg-violet-300`}>
+					<p>Deezer</p>
+				</a>
+
+				<a
+					href="https://lwu877.newgrounds.com"
+					class={`${button} bg-violet-100 hover:bg-violet-300`}>
+					<span>Newgrounds <span class="font-light text-sm">(older work)</span></span>
+				</a>
 
 			</section>
 
 			<p class="text-center text-white">- - - - - - - - - - - - -</p>
 
 			<section class="mx-auto max-w-2xl text-slate-800 px-4">
-				<div class="w-full bg-linear-to-r from-sky-100 to-violet-300 text-sm font-sans font-light rounded-2xl px-6 py-3 shadow-lg gap-8">
+				<div class="w-full bg-linear-to-r from-sky-100 to-violet-100 text-sm font-sans font-light rounded-2xl px-6 py-3 shadow-lg gap-8">
 					<div class="flex-1">
-						<p class="font-display font-medium text-xl">© 2026 Lex Wu</p>
+						<p class="font-display font-medium text-xl">© {new Date().getFullYear()} Lex Wu</p>
 						<p>All rights reserved. Built with <a href="https://astro.build/" class="underline">Astro</a>, <a class="underline" href="https://tailwindcss.com">TailwindCSS</a>, and <a class="underline" href="https://tabler.io/icons">Tabler Icons.</a></p>
 						<p>Source code available on <a class="underline" href="https://github.com/lwumusic/bio">Github.</a> <a class="underline" href="https://lwumusic.com/privacy">Privacy Policy</a></p>
 					</div>
